@@ -1,0 +1,202 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "nlang",
+	"patterns": [
+		{ "include": "#comments" },
+		{ "include": "#keywords" },
+		{ "include": "#strings" },
+		{ "include": "#constants" },
+		{ "include": "#operators" },
+		{ "include": "#types" },
+		{ "include": "#support" },
+		{ "include": "#entities" },
+		{ "include": "#punctuation" }
+	],
+	"repository": {
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line.double-slash.nlang",
+					"match": "//.*"
+				},
+				{
+					"name": "comment.block.nlang",
+					"begin": "/\\*",
+					"end": "\\*/"
+				}
+			]
+		},
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "keyword.control.nlang",
+                    "match": "\\b(if|else|while|for|return|break|continue|pick|when|default|repeat|until|loop)\\b"
+                },
+                {
+                    "name": "keyword.storage.type.nlang",
+                    "match": "\\b(store|def)\\b"
+                },
+                {
+                    "name": "keyword.storage.modifier.nlang",
+                    "match": "\\b(export)\\b"
+                },
+                {
+                    "name": "keyword.storage.modifier.nlang",
+                    "match": "@mut"
+                },
+                {
+                    "name": "keyword.control.import.nlang",
+                    "match": "\\b(import|from|as)\\b"
+                },
+                {
+                    "name": "keyword.other.nlang",
+                    "match": "\\b(ASSIGN_MAIN)\\b"
+                }
+            ]
+        },
+		"strings": {
+			"name": "string.quoted.double.nlang",
+			"begin": "\"",
+			"end": "\"",
+			"patterns": [
+				{
+					"name": "constant.character.escape.nlang",
+					"match": "\\\\."
+				}
+			]
+		},
+		"constants": {
+			"patterns": [
+				{
+					"name": "constant.language.nlang",
+					"match": "\\b(true|false|null)\\b"
+				},
+				{
+					"name": "constant.numeric.nlang",
+					"match": "\\b-?\\d+(\\.\\d+)?([eE][+-]?\\d+)?(i(8|16|32|64|size)|u(8|16|32|64|size)|f(32|64))?\\b"
+				}
+				,
+				{
+					"name": "constant.numeric.hex.nlang",
+					"match": "\\b0[xX][0-9a-fA-F]+(i(8|16|32|64|size)|u(8|16|32|64|size))?\\b"
+				}
+			]
+		},
+        "operators": {
+            "patterns": [
+                {
+                    "name": "keyword.operator.assignment.nlang",
+                    "match": "="
+                },
+                {
+                    "name": "keyword.operator.comparison.nlang",
+                    "match": "==|!=|<=|>=|<|>"
+                },
+                {
+                    "name": "keyword.operator.arithmetic.nlang",
+                    "match": "\\+|-|\\*|/|%"
+                },
+                {
+                    "name": "keyword.operator.logical.nlang",
+                    "match": "&&|\\|\\|!"
+                },
+                {
+                    "name": "keyword.operator.bitwise.nlang",
+                    "match": "<<|>>|&|\\||\\^|~"
+                },
+                {
+                    "name": "keyword.operator.borrow.nlang",
+                    "match": "&@mut"
+                },
+                {
+                    "name": "keyword.operator.borrow.nlang",
+                    "match": "&"
+                },
+                {
+                    "name": "keyword.operator.arrow.nlang",
+                    "match": "->"
+                }
+            ]
+        },
+		"types": {
+			"patterns": [
+				{
+					"name": "storage.type.nlang",
+					"match": "\\b(int|i8|i16|i32|i64|isize|u8|u16|u32|u64|usize|float|f32|f64|bool|string|void|vault|pool|tree)\\b"
+				}
+			]
+		},
+		"support": {
+			"patterns": [
+				{
+					"name": "support.function.nlang",
+					"match": "\\b(println|print|str|int|float|abs|abs_float|len|max|min|pow|bool|sha256|sha256_random|sin|cos|tan|asin|acos|atan|sqrt|exp|ln|log10|log2|pi|e|median_float|variance_float|stddev_float|sum|sum_float|mean_float|gcd|lcm|factorial|nPr|nCr|pow_float|floor|ceil|round|fmod|reverse|sort)\\b(?=\\()"
+				}
+				,
+				{
+					"name": "support.function.nlang",
+					"match": "\\bstd\\.(println|print|str|int|float|abs|abs_float|len|max|min|pow|bool|sha256|sha256_random|sin|cos|tan|asin|acos|atan|sqrt|exp|ln|log10|log2|pi|e|median_float|variance_float|stddev_float|sum|sum_float|mean_float|gcd|lcm|factorial|nPr|nCr|pow_float|floor|ceil|round|fmod|reverse|sort)\\b(?=\\()"
+				}
+				,
+				{
+					"name": "support.function.time.nlang",
+					"match": "\\b(now|now_utc|now_local|timestamp|timestamp_ms|timestamp_us|timestamp_ns|sleep|sleep_ms|sleep_ns|year|month|day|weekday|hour|minute|second|nanosecond|to_local|to_utc|from_timestamp|from_timestamp_ms|format_now_local|to_string_now_local|parse_date|parse_rfc3339|parse_rfc2822)\\b(?=\\()"
+				}
+				,
+				{
+					"name": "support.function.time.std.namespaced.nlang",
+					"match": "\\bstd\\.(now|now_utc|now_local|timestamp|timestamp_ms|timestamp_us|timestamp_ns|sleep|sleep_ms|sleep_ns|year|month|day|weekday|hour|minute|second|nanosecond|to_local|to_utc|from_timestamp|from_timestamp_ms|format_now_local|to_string_now_local|parse_date|parse_rfc3339|parse_rfc2822)\\b(?=\\()"
+				}
+				,
+				{
+					"name": "support.function.duration.nlang",
+					"match": "\\bDuration\\.(from_seconds|from_millis|from_nanos|as_secs|as_millis|add|sub)\\b(?=\\()"
+				}
+				,
+				{
+					"name": "support.function.timer.nlang",
+					"match": "\\btimer\\.(start|elapsed|reset)\\b(?=\\()"
+				}
+				,
+				{
+					"name": "support.function.method.string.nlang",
+					"match": "(?<=\\.)\\b(upper|lower|trim|contains|split|replace|substring|regex)\\b(?=\\()"
+				}
+				,
+				{
+					"name": "support.function.method.array.nlang",
+					"match": "(?<=\\.)\\b(len|join|append|pop|clear)\\b(?=\\()"
+				}
+			]
+		},
+		"entities": {
+			"patterns": [
+				{
+					"name": "entity.name.function.nlang",
+					"match": "(?<=def\\s+)[a-zA-Z_][a-zA-Z0-9_]*"
+				}
+			]
+		},
+		"punctuation": {
+			"patterns": [
+				{
+					"name": "punctuation.terminator.statement.nlang",
+					"match": ";"
+				},
+				{
+					"name": "punctuation.separator.comma.nlang",
+					"match": ","
+				},
+				{
+					"name": "punctuation.separator.colon.nlang",
+					"match": ":"
+				},
+				{
+					"name": "punctuation.accessor.dot.nlang",
+					"match": "."
+				}
+			]
+		}
+	},
+	"scopeName": "source.nlang"
+}

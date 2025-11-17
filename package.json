@@ -1,0 +1,48 @@
+{
+  "name": "nscan",
+  "displayName": "nscan",
+  "description": "Nlang language support powered by the nscan LSP server",
+  "version": "0.0.1",
+  "publisher": "nlang",
+"engines": {
+  "vscode": ">=1.103.0"
+},
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:nlang"
+  ],
+  "main": "./extension.js",
+  "dependencies": {
+    "vscode-languageclient": "^8.0.2"
+  },
+  "configuration": {
+    "title": "nscan",
+    "properties": {
+      "nscan.port": {
+        "type": "number",
+        "default": 9257,
+        "description": "Port for nscan LSP server"
+      },
+      "nscan.serverPath": {
+        "type": "string",
+        "default": "",
+        "description": "Absolute path to nscan executable. If empty, the extension auto-detects target/debug or runs cargo."
+      }
+    }
+  },
+  "contributes": {
+    "languages": [{
+      "id": "nlang",
+      "aliases": ["Nlang", "nlang"],
+      "extensions": [".nlang"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "nlang",
+      "scopeName": "source.nlang",
+      "path": "./syntaxes/nlang.tmLanguage.json"
+    }]
+  }
+}
