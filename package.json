@@ -3,10 +3,11 @@
   "displayName": "nscan",
   "description": "Nlang language support powered by the nscan LSP server",
   "version": "0.0.1",
-  "publisher": "nlang",
+  "publisher": "NLG-Sakib",
 "engines": {
   "vscode": ">=1.103.0"
 },
+"icon": "icons/nlang.jpeg",
   "categories": [
     "Programming Languages"
   ],
