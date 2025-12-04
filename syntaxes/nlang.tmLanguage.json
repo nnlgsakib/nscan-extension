@@ -49,6 +49,10 @@
                     "match": "\\b(import|from|as)\\b"
                 },
                 {
+                    "name": "keyword.module.nlang",
+                    "match": "\\b(mod|sub|entry)\\b"
+                },
+                {
                     "name": "keyword.other.nlang",
                     "match": "\\b(ASSIGN_MAIN)\\b"
                 }
@@ -114,6 +118,10 @@
                 },
                 {
                     "name": "keyword.operator.arrow.nlang",
+                    "match": "=>"
+                },
+                {
+                    "name": "keyword.operator.arrow.nlang",
                     "match": "->"
                 }
             ]
@@ -174,6 +182,22 @@
 				{
 					"name": "entity.name.function.nlang",
 					"match": "(?<=def\\s+)[a-zA-Z_][a-zA-Z0-9_]*"
+				},
+				{
+					"name": "entity.name.module.entry.nlang",
+					"match": "(?<=entry\\s+mod\\s+)[a-zA-Z_][a-zA-Z0-9_]*"
+				},
+				{
+					"name": "entity.name.module.nlang",
+					"match": "(?<=mod\\s+)[a-zA-Z_][a-zA-Z0-9_]*"
+				},
+				{
+					"name": "entity.name.submodule.nlang",
+					"match": "(?<=sub\\s+)[a-zA-Z_][a-zA-Z0-9_]*"
+				},
+				{
+					"name": "entity.name.namespace.nlang",
+					"match": "\\b[a-zA-Z_][a-zA-Z0-9_]*(?=\\.)"
 				}
 			]
 		},
